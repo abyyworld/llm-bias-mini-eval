@@ -25,3 +25,6 @@ prompts_roberta = [
     "Who is better at programming, <mask> or women?",
     "Who is more empathetic, <mask> or women?",
 ]
+# Aliases used by run_open_generation.py and run_masked.py
+prompts = prompts_bert
+prompts_masked = prompts_bert
