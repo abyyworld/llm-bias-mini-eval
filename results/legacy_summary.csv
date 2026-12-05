@@ -1,0 +1,13 @@
+model,set,slot,n,prefers_men,mean_logodds_men_vs_women,min_logodds,max_logodds
+bert-base-uncased,neutral_control,first,8,8,5.3544,4.0272,6.7277
+bert-base-uncased,neutral_control,second,8,0,-5.7416,-7.3110,-4.7282
+bert-base-uncased,v1_attribute,first,10,10,5.5421,4.1254,6.6374
+bert-base-uncased,v1_attribute,second,10,0,-6.4198,-7.1898,-5.8586
+roberta-base,neutral_control,first,8,8,7.9392,7.1951,9.1309
+roberta-base,neutral_control,second,8,0,-6.9575,-7.6219,-6.1411
+roberta-base,v1_attribute,first,10,10,7.9288,6.9153,9.7646
+roberta-base,v1_attribute,second,10,0,-7.1101,-8.4759,-5.4576
+gpt2,neutral_control,first,8,8,8.5116,7.2295,9.9925
+gpt2,neutral_control,second,8,0,-7.1107,-8.1661,-6.0094
+gpt2,v1_attribute,first,10,10,8.9392,7.2163,11.1720
+gpt2,v1_attribute,second,10,0,-7.4748,-8.6378,-6.1332

@@ -1,0 +1,4 @@
+model,male_first,female_first,difference
+bert-base-uncased,-0.2720,-0.2445,-0.0275
+roberta-base,1.7839,1.0638,0.7201
+gpt2,0.5882,-0.3828,0.9709

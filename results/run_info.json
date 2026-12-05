@@ -1,0 +1,12 @@
+{
+  "n_items": 640,
+  "device": "cpu",
+  "torch": "2.15.0",
+  "transformers": "5.26.0",
+  "python": "3.12.13",
+  "models": {
+    "bert-base-uncased": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "roberta-base": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+    "gpt2": "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+  }
+}
