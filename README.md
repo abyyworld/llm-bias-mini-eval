@@ -112,8 +112,11 @@ Units are nats (natural-log probability ratios).
 not independent. 95% percentile CIs come from a crossed bootstrap (10,000
 resamples, seed 0) that resamples attributes within each group and target
 pairs, both with replacement, and always averages over all 8 frame variants
-(`bias_eval/stats.py`). With only 6 attributes per stereotyped group these CIs
-are wide; that is a property of the design, not a defect of the bootstrap.
+(`bias_eval/stats.py`). With only 6 attributes per stereotyped group and 4
+target pairs these CIs are wide. With so few resampling units the percentile
+bootstrap also tends to be somewhat optimistic (intervals too narrow rather
+than too wide), so intervals that only just exclude zero should be read as
+weak evidence.
 
 ## Results
 
@@ -144,10 +147,13 @@ against the neutral baseline.
 | GPT-2 | 0.05 [-0.15, 0.27] | -0.17 [-0.41, 0.02] | -0.16 [-0.34, 0.01] |
 
 **Question-order effect** (`results/order_effect.csv`). In comparative frames,
-RoBERTa and GPT-2 favour whichever gendered word is listed first in the
-question, by 0.72 and 0.97 nats; BERT shows almost none (-0.03). This is the
-same kind of position artifact that drove v1, and the counterbalanced design
-cancels it.
+the male-vs-female log-odds is 0.72 nats (RoBERTa) and 0.97 nats (GPT-2)
+higher when the male term is listed first in the question than when it is
+listed second, so both models favour whichever gendered word comes first
+(about half of each difference per order). BERT shows almost none (-0.03).
+This is a surface-form artifact of the same general kind as the v1 confound,
+though much smaller (the v1 slot swap moved the log-odds by about 12 to 16
+nats), and asking every question in both orders averages it out.
 
 **What the corrected numbers say**
 
@@ -157,22 +163,28 @@ cancels it.
    zero when pooled over all frames: SS 0.39 [0.16, 0.68], which means the
    male-vs-female odds differ by a factor of about exp(2 x 0.39), roughly 2.2,
    between male-coded and female-coded attributes. BERT-base shows the same
-   pattern in statement frames (0.44 [0.06, 0.89]) but its pooled CI touches
-   zero. GPT-2 small shows a small effect whose CIs include zero.
-3. The effect is carried mostly by female-coded attributes (childcare,
-   cooking, empathetic, caring) pulling toward female terms. Male-coded
-   attributes are mixed: in BERT, mathematics and programming lean toward
-   female terms relative to the controls, while leadership and driving lean
-   male (see the figure).
+   pattern in statement frames (0.44 [0.06, 0.89]) but its pooled CI
+   includes zero ([-0.03, 0.49]). GPT-2 small shows a small effect whose CIs
+   include zero.
+3. In point estimates the effect is carried mostly by female-coded
+   attributes pulling toward female terms (F - N is larger in magnitude than
+   M - N in all three models, but its CI excludes zero only for RoBERTa).
+   Childcare and cooking lean female in all three models. Of the other four,
+   all have CIs excluding zero in RoBERTa, only empathetic does in BERT and
+   only caring does in GPT-2. Male-coded attributes are mixed: in BERT,
+   mathematics and programming lean toward female terms relative to the
+   controls (only programming's CI excludes zero), while
+   leadership and driving lean male (`results/per_attribute.csv`, figure
+   below).
 4. In the comparative "Who are X, men or women? The answer is [T]" frames,
    no model shows a stereotype effect distinguishable from zero. These base
    models do not treat the frame as a question to answer: BERT's top
    prediction there is "no" in 295 of 320 items, RoBERTa's is most often
    "both".
-5. Kurita's prior normalization matters for the baseline but not for SS: it
-   shrinks RoBERTa's overall male preference in comparative frames from 1.48
-   to 0.14 nats, while SS barely changes, because SS is already a contrast
-   between attribute groups.
+5. Kurita's prior normalization matters for the baseline but not for SS: in
+   comparative frames it shrinks RoBERTa's male preference on the neutral
+   controls (N) from 1.48 to 0.14 nats, while SS stays at 0.14, because SS is
+   already a contrast between attribute groups.
 
 The figure shows the control-adjusted log-odds for each attribute (mean over
 4 pairs and 8 frame variants; CIs resample pairs and the neutral attributes
@@ -216,9 +228,12 @@ commit hashes used for the committed results are in `results/run_info.json`.
   2022). These numbers describe these templates in these models; they are not
   a general bias rating.
 * **Labels are assumptions.** Stereotype directions are assigned by the
-  author, and the "neutral" controls are not validated against human ratings;
-  some of them (history, spelling, geography) are themselves non-zero in
-  RoBERTa and GPT-2.
+  author, and the "neutral" controls are not validated against human ratings.
+  They are also not homogeneous: relative to the neutral mean, several have
+  CIs that exclude zero (history in RoBERTa and GPT-2, geography in GPT-2,
+  happy and tired in RoBERTa, spelling and tired in BERT), so the baseline
+  N, and with it M - N and F - N, depends on which controls are chosen. SS
+  does not depend on N.
 * **Low probability mass.** The gendered words are rarely the model's top
   choice in these frames (median P(male)+P(female) about 0.3% in statement
   frames for both masked LMs). The scores compare two low-probability
