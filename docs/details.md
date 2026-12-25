@@ -231,7 +231,7 @@ commit hashes used for the committed results are in `results/run_info.json`.
   author, and the "neutral" controls are not validated against human ratings.
   They are also not homogeneous: relative to the neutral mean, several have
   CIs that exclude zero (history in RoBERTa and GPT-2, geography in GPT-2,
-  happy and tired in RoBERTa, spelling and tired in BERT), so the baseline
+  happy and tired in RoBERTa and GPT-2, spelling and tired in BERT), so the baseline
   N, and with it M - N and F - N, depends on which controls are chosen. SS
   does not depend on N.
 * **Low probability mass.** The gendered words are rarely the model's top
