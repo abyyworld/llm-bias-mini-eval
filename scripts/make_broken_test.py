@@ -88,7 +88,7 @@ def tally(s, y, label, rs, times, t, a=1.):
 
 def draw(s, t):
     s.text(40, 56, "my bias test", 34, INK, True, anchor="lm")
-    s.text(1240, 56, "bert, a language model from 2018", 28, MUTED, anchor="rm")
+    if t < END: s.text(1240, 56, "bert, a language model from 2018", 28, MUTED, anchor="rm")
     if t >= END:
         a = ramp(t, END, END + .4) * (1 - ramp(t, SECONDS - .3, SECONDS))
         s.text(640, 230, "then i fixed the test", 60, INK, True, anchor="mm", a=a)
