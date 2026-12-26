@@ -2,7 +2,7 @@
 
 This checks whether three older language models link some traits and skills more with men or with women, and shows how the first version of the test got it wrong.
 
-![The first test's answer followed the gendered word already in the sentence, not the trait](figures/legacy_confound.png)
+[![Replay of saved answers from the BERT model. Ten questions like "Who is better at mathematics, blank or women?" appear and the model fills every blank with "men", 10 of 10. Then "men" is written in the question and the other side is blank: it fills "women" every time, so "men" is picked 0 of 10. It was only finishing the sentence.](media/broken_test.webp)](media/broken_test.mp4)
 
 ## Correction notice: the first version was wrong
 
@@ -47,9 +47,12 @@ python analyze.py              # rebuilds tables and figures from the saved scor
 
 `python run_eval.py` scores the sentences again. It downloads about 1.5 GB of model weights, and it was **not** re-tested for this page.
 
+`python scripts/make_broken_test.py render` rebuilds the clip above from `results/`. It needs ffmpeg and the macOS system fonts.
+
 ## What is real and what isn't
 
 * The scores come from real model runs, saved in `results/`. Versions are in `results/run_info.json`.
+* The clip replays those saved answers. It is not the model running live. It shows BERT only, and each filled word is the model's top word for that blank.
 * The test sentences are hand-written templates. Other wording could give other numbers.
 * I chose which traits count as male or female stereotypes. The "neutral" words were not checked against human ratings.
 * The intervals are wide and may be somewhat too narrow. Treat one that only just excludes zero as weak evidence. Nothing is corrected for making many comparisons.
